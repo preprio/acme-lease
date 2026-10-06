@@ -19,7 +19,6 @@ export default function FeatureSection({ item }: { item: FeatureFragment }) {
     return (
         <section
             className='bg-primary-50'
-            data-prepr-variant-key={item._context?.variant_key}
         >
             <Container className='py-10 lg:py-10 xl:py-20'>
                 <div className='text-secondary-700 flex flex-col items-start gap-8 md:flex-row md:items-center xl:gap-28'>

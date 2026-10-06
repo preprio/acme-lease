@@ -22,7 +22,6 @@ export default function CardsSectionBlog({ item }: CardsSectionBlogProps) {
     return (
         <section
             className='bg-primary-50'
-            data-prepr-variant-key={item._context?.variant_key}
         >
             <Container className='space-y-10 py-10 lg:space-y-12 lg:py-20'>
                 <div className='flex flex-col justify-center text-center'>

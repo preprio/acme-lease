@@ -5,9 +5,6 @@ fragment Feature on Feature {
     button {
         ...Button
     }
-    _context {
-        variant_key
-    }
     image_position
     image {
         url(width: 870, height: 570)

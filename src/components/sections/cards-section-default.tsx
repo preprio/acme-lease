@@ -24,7 +24,6 @@ export default function CardsSectionDefault({
     return (
         <section
             className='bg-primary-100'
-            data-prepr-variant-key={item._context?.variant_key}
         >
             <Container className='space-y-10 py-10 lg:space-y-12 lg:py-20'>
                 <div className='flex w-full flex-wrap justify-between gap-4 sm:flex-nowrap'>

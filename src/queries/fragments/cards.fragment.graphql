@@ -2,9 +2,6 @@ fragment Cards on Cards {
     _id
     heading
     sub_heading
-    _context {
-        variant_key
-    }
     button {
         ...Button
     }

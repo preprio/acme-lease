@@ -53,6 +53,7 @@ export default async function Page({
                     { slug },
                     { from: data }
                 )}
+                trackVariants
                 render={(items) => (
                     <Sections sections={items as SectionData[]} />
                 )}

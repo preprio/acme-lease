@@ -5,7 +5,4 @@ fragment FAQ on FAQ {
         question
         answer
     }
-    _context {
-        variant_key
-    }
 }

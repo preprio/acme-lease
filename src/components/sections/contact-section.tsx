@@ -8,7 +8,6 @@ export default function ContactSection({ item }: { item: ContactFragment }) {
     return (
         <section
             className='bg-primary-100'
-            data-prepr-variant-key={item._context?.variant_key}
         >
             <Container className='py-10 lg:py-26'>
                 <div className='inline justify-between gap-16 space-y-8 md:flex md:space-y-0'>

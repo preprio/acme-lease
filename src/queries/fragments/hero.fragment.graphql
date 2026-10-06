@@ -6,9 +6,6 @@ fragment Hero on Hero {
         height
         width
     }
-    _context {
-        variant_key
-    }
     heading
     buttons {
         ...Button

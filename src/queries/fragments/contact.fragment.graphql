@@ -3,9 +3,6 @@ fragment Contact on Contact {
     heading
     sub_heading
     form_title
-    _context {
-        variant_key
-    }
     phone_number
     email
     hubspot_form_id

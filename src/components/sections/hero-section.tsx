@@ -9,7 +9,6 @@ export default function HeroSection({ item }: { item: HeroFragment }) {
     return (
         <section
             className='bg-primary-50'
-            data-prepr-variant-key={item._context?.variant_key}
         >
             <Container className='flex flex-col items-center gap-8 py-10 md:flex-row lg:py-20'>
                 <div className='basis-6/12'>

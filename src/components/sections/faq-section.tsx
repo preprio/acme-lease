@@ -11,7 +11,6 @@ export default function FaqSection({ item }: { item: FaqFragment }) {
     return (
         <section
             className='bg-primary-100'
-            data-prepr-variant-key={item._context?.variant_key}
         >
             <Container className='flex flex-col items-center py-10 lg:py-20'>
                 <div className='max-w-[810px] space-y-8 lg:space-y-12'>
