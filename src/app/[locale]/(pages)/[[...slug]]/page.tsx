@@ -22,21 +22,17 @@ async function getPage(locale: string, slug: string) {
     return data.Page
 }
 
-// The middleware rewrites every CMS path to /<locale>/ab/<bucket>/<slug>, with
-// the visitor's A/B bucket from Prepr. Prerender the home page for both.
+// Prerender the home page; other slugs render on first request.
 export function generateStaticParams() {
-    return [
-        { locale: 'en-US', bucket: 'A', slug: [] },
-        { locale: 'en-US', bucket: 'B', slug: [] },
-    ]
+    return [{ locale: 'en-US', slug: [] }]
 }
 
 export default async function Page({
     params,
 }: {
-    params: Promise<{ locale: Locale; bucket: string; slug?: string[] }>
+    params: Promise<{ locale: Locale; slug?: string[] }>
 }) {
-    const { locale, bucket, slug: segments } = await params
+    const { locale, slug: segments } = await params
     setRequestLocale(locale)
     const slug = segments?.join('/') || '/'
 
@@ -52,7 +48,6 @@ export default async function Page({
             <PreprStack
                 items={page.content}
                 decisions={prepr(locale).decide(PageDocument, { slug })}
-                bucket={bucket}
                 render={(items) => (
                     <Sections sections={items as SectionData[]} />
                 )}

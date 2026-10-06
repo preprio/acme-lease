@@ -16,10 +16,6 @@ const handleI18nRouting = createIntlMiddleware({
     localeDetection: false,
 })
 
-const AB_SEGMENT = 'ab'
-// First path segments (after the locale) that are not CMS pages.
-const NON_CMS = new Set(['blog', 'products', 'producten'])
-
 export async function proxy(request: NextRequest) {
     // First run internationalization middleware
     const i18nResponse = handleI18nRouting(request)
@@ -76,32 +72,13 @@ export async function proxy(request: NextRequest) {
         preview: isPreviewEnabled,
     })
 
-    // CMS pages render from /<locale>/ab/<bucket>/<slug>. The bucket is part
-    // of the path so both buckets can be prerendered and cached.
-    const [, locale, first, ...rest] = request.nextUrl.pathname.split('/')
-    if (!(SUPPORTED_LOCALES as readonly string[]).includes(locale)) {
-        return response
-    }
-    if (first === AB_SEGMENT) {
-        // Internal route: never reachable directly.
-        const publicPath = ['', locale, ...rest.slice(1)].join('/')
-        return NextResponse.redirect(new URL(publicPath, request.url), 308)
-    }
-    if (first !== undefined && NON_CMS.has(first)) return response
-
-    // The visitor's A/B bucket: asked from Prepr once, then kept in a cookie.
-    const bucket = await resolvePreprBucket(request, response, {
+    // The visitor's A/B bucket, asked from Prepr once and kept in a cookie.
+    // PreprStack reads it in the browser to show the right A/B variant
+    // before first paint.
+    await resolvePreprBucket(request, response, {
         url: getEnvGraphqlUrl()!,
         preview: isPreviewEnabled,
     })
-    const target = new URL(
-        response.headers.get('x-middleware-rewrite') ?? request.url
-    )
-    target.pathname = ['', locale, AB_SEGMENT, bucket, first, ...rest]
-        .filter((part, i) => i === 0 || part)
-        .join('/')
-    response.headers.set('x-middleware-rewrite', target.toString())
-    response.headers.delete('x-middleware-next')
     return response
 }
 
