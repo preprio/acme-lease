@@ -6,6 +6,8 @@ import {
     resolvePreprBucket,
 } from '@preprio/toolkit/nextjs'
 import { getEnvAccessToken, getEnvGraphqlUrl } from '@/lib/access-token'
+import { prepr } from '@/lib/prepr'
+import { PageDocument } from '@/gql/graphql'
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@/constants/locales'
 import { env } from '@/config/env'
 
@@ -72,12 +74,18 @@ export async function proxy(request: NextRequest) {
         preview: isPreviewEnabled,
     })
 
-    // The visitor's A/B bucket, asked from Prepr once and kept in a cookie.
-    // PreprStack reads it in the browser to show the right A/B variant
-    // before first paint.
+    // The visitor's A/B bucket, asked from Prepr once and kept in a cookie,
+    // and only on pages that have an A/B test. PreprStack reads it in the
+    // browser to show the right A/B variant before first paint.
+    const [, locale, ...rest] = request.nextUrl.pathname.split('/')
+    const slug = rest.filter(Boolean).join('/') || '/'
     await resolvePreprBucket(request, response, {
         url: getEnvGraphqlUrl()!,
         preview: isPreviewEnabled,
+        onlyIf: () =>
+            (SUPPORTED_LOCALES as readonly string[]).includes(locale)
+                ? prepr(locale).hasAbTests(PageDocument, { slug })
+                : false,
     })
     return response
 }

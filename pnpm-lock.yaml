@@ -43,8 +43,8 @@ importers:
         specifier: ^2.2.9
         version: 2.2.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@preprio/toolkit':
-        specifier: file:/private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v5/preprio-toolkit-0.4.3.tgz
-        version: file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v5/preprio-toolkit-0.4.3.tgz(graphql@16.13.1)(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        specifier: file:/private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v6/preprio-toolkit-0.4.3.tgz
+        version: file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v6/preprio-toolkit-0.4.3.tgz(graphql@16.13.1)(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@vercel/stega':
         specifier: ^1.1.0
         version: 1.1.0
@@ -1125,8 +1125,8 @@ packages:
     resolution: {integrity: sha512-tmmZ3lQxAe/k/+rNnXQRawJ4NjxO2hqiOLTHvWchtGZULp4RyFeh6aU4XdOYBFe2KE1oShQTv4AblOs2iOrNnQ==}
     engines: {node: '>= 10.0.0'}
 
-  '@preprio/toolkit@file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v5/preprio-toolkit-0.4.3.tgz':
-    resolution: {integrity: sha512-d/OcqtM/W6oG/cnyhKEj1bZslkIqqJmz+7BaMrcsVlfOyBMEcDoPJ6hU48JlX6reqWyuIYnRfjKe8d3QNF2HRQ==, tarball: file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v5/preprio-toolkit-0.4.3.tgz}
+  '@preprio/toolkit@file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v6/preprio-toolkit-0.4.3.tgz':
+    resolution: {integrity: sha512-B9GnJBegydxmUNLKuwlGsQELFKzRj+Kp+oxwGGqaO7XOaV3Ph1yWrsjBKNFUAcvj/TxVdd+D+lWVuHPASli7oQ==, tarball: file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v6/preprio-toolkit-0.4.3.tgz}
     version: 0.4.3
     engines: {node: '>=18.17'}
     peerDependencies:
@@ -4687,7 +4687,7 @@ snapshots:
       '@parcel/watcher-win32-ia32': 2.5.6
       '@parcel/watcher-win32-x64': 2.5.6
 
-  '@preprio/toolkit@file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v5/preprio-toolkit-0.4.3.tgz(graphql@16.13.1)(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+  '@preprio/toolkit@file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/v6/preprio-toolkit-0.4.3.tgz(graphql@16.13.1)(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@vercel/stega': 1.1.0
       preact: 10.29.8
