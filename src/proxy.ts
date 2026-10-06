@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import createIntlMiddleware from 'next-intl/middleware'
 import {
     createPreprMiddleware,
+    preprDraftRedirect,
     resolvePreprBucket,
 } from '@preprio/toolkit/nextjs'
 import { getEnvAccessToken, getEnvGraphqlUrl } from '@/lib/access-token'
@@ -30,6 +31,13 @@ export async function proxy(request: NextRequest) {
     ) {
         return i18nResponse
     }
+
+    // Preview runs in draft mode, so cached pages never hide an edit. The
+    // query string (access_token included) survives the round trip.
+    const draft = preprDraftRedirect(request, {
+        preview: env.PREPR_ENV === 'preview',
+    })
+    if (draft) return draft
 
     // Create a new response or use the existing one
     const newResponse = i18nResponse || NextResponse.next()
