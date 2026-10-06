@@ -19,7 +19,7 @@ async function getPage(locale: string, slug: string) {
         { slug },
         { variants: true }
     )
-    return data.Page
+    return data
 }
 
 // Prerender the home page; other slugs render on first request.
@@ -36,7 +36,8 @@ export default async function Page({
     setRequestLocale(locale)
     const slug = segments?.join('/') || '/'
 
-    const page = await getPage(locale, slug)
+    const data = await getPage(locale, slug)
+    const page = data.Page
     if (!page) notFound()
 
     return (
@@ -47,7 +48,11 @@ export default async function Page({
             />
             <PreprStack
                 items={page.content}
-                decisions={prepr(locale).decide(PageDocument, { slug })}
+                decisions={prepr(locale).decide(
+                    PageDocument,
+                    { slug },
+                    { from: data }
+                )}
                 render={(items) => (
                     <Sections sections={items as SectionData[]} />
                 )}
