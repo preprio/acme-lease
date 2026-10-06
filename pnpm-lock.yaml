@@ -43,8 +43,8 @@ importers:
         specifier: ^2.2.9
         version: 2.2.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@preprio/toolkit':
-        specifier: 0.4.0
-        version: 0.4.0(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        specifier: file:/private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/preprio-toolkit-0.4.3.tgz
+        version: file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/preprio-toolkit-0.4.3.tgz(graphql@16.13.1)(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@vercel/stega':
         specifier: ^1.1.0
         version: 1.1.0
@@ -1125,16 +1125,20 @@ packages:
     resolution: {integrity: sha512-tmmZ3lQxAe/k/+rNnXQRawJ4NjxO2hqiOLTHvWchtGZULp4RyFeh6aU4XdOYBFe2KE1oShQTv4AblOs2iOrNnQ==}
     engines: {node: '>= 10.0.0'}
 
-  '@preprio/toolkit@0.4.0':
-    resolution: {integrity: sha512-9f1XcbiFe85lw59sd104zlUnDgB/srjOVjAWoVLK0MaeRMEMgQ+pJc2emkbx3G/scJuEfqqXdeuV+bSAubuTIA==}
+  '@preprio/toolkit@file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/preprio-toolkit-0.4.3.tgz':
+    resolution: {integrity: sha512-oyZ+YH95NNruNaagQ9uJ6u1aPiZGHsbxuATJ7Ru/hYTgDTQWBp/WbaXuLR4YGhDk/eGfd6IqUXNXc7udCSzEfw==, tarball: file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/preprio-toolkit-0.4.3.tgz}
+    version: 0.4.3
     engines: {node: '>=18.17'}
     peerDependencies:
+      graphql: '>=16'
       next: ^16.2.11
       react: '>=17'
       react-dom: '>=17'
       svelte: '>=5'
       vue: '>=3.3'
     peerDependenciesMeta:
+      graphql:
+        optional: true
       next:
         optional: true
       react:
@@ -4683,11 +4687,12 @@ snapshots:
       '@parcel/watcher-win32-ia32': 2.5.6
       '@parcel/watcher-win32-x64': 2.5.6
 
-  '@preprio/toolkit@0.4.0(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+  '@preprio/toolkit@file:../../../../../../private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/preprio-toolkit-0.4.3.tgz(graphql@16.13.1)(next@16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@vercel/stega': 1.1.0
       preact: 10.29.8
     optionalDependencies:
+      graphql: 16.13.1
       next: 16.3.3(@babel/core@8.0.1)(@types/node@25.8.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)

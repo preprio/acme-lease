@@ -9,6 +9,9 @@ import { ProductsService } from '@/services/products'
 import { PagesService } from '@/services/pages'
 import { PRODUCTS_PER_PAGE } from '@/constants/pagination'
 
+// Not migrated: renders per request, outside the Cache Components shell.
+export const instant = false
+
 function ProductTitle() {
     const t = useTranslations('Products')
 

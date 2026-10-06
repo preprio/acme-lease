@@ -16,7 +16,7 @@
     "@apollo/client": "^4.1.9",
     "@graphql-typed-document-node/core": "^3.2.0",
     "@headlessui/react": "^2.2.9",
-    "@preprio/toolkit": "0.4.0",
+    "@preprio/toolkit": "file:/private/tmp/claude-501/-Users-kevinquaedvlieg-Code-prepr-internal-prepr-toolkit/46e045eb-295c-4b29-a3a8-f373d0a3b567/scratchpad/preprio-toolkit-0.4.3.tgz",
     "@vercel/stega": "^1.1.0",
     "clsx": "^2.1.1",
     "graphql": "^16.13.1",

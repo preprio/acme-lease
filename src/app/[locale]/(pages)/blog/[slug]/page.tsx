@@ -18,6 +18,9 @@ import { getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 import Loading from '@/components/loading'
 
+// Not migrated: renders per request, outside the Cache Components shell.
+export const instant = false
+
 export default async function BlogDetailPage({
     params,
 }: {

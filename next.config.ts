@@ -127,7 +127,8 @@ async function fetchPreprRedirects() {
 }
 
 const nextConfig: NextConfig = {
-    /* config options here */
+    // Partial Prerendering: cached page shells, per-visitor parts in <Suspense>.
+    cacheComponents: true,
     images: {
         remotePatterns: [
             {

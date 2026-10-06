@@ -8,7 +8,9 @@ import { PostsService } from '@/services/posts'
 import { PagesService } from '@/services/pages'
 import { POSTS_PER_PAGE } from '@/constants/pagination'
 
-export const revalidate = 0
+// Not migrated: renders per request, outside the Cache Components shell.
+export const instant = false
+
 
 export default async function BlogPage({
     searchParams,

@@ -1,31 +1,13 @@
-import { getApolloClient } from '@/apollo-client'
-import { NavigationDocument, NavigationQuery } from '@/gql/graphql'
-import { getPreprHeaders } from '@preprio/toolkit/nextjs'
+import { NavigationDocument } from '@/gql/graphql'
+import { prepr } from '@/lib/prepr'
 import NavbarClient from '@/components/layout/navbar-client'
 import ErrorBoundaryWrapper from '@/components/error-boundary-wrapper'
 
-export const revalidate = 0
-
+/** Same for every visitor: cached, and refreshed by revalidateTag('prepr'). */
 async function getNavbar(locale: string) {
-    const headers = await getPreprHeaders()
-    const client = await getApolloClient()
-
-    const { data } = await client.query<NavigationQuery>({
-        query: NavigationDocument,
-        context: {
-            headers: {
-                ...headers,
-                'Prepr-Locale': locale,
-            },
-        },
-        fetchPolicy: 'no-cache',
-    })
-
-    if (!data?.Navigation) {
-        return null
-    }
-
-    return data.Navigation
+    'use cache'
+    const { data } = await prepr(locale).query(NavigationDocument)
+    return data.Navigation ?? null
 }
 
 export default async function Navbar({ locale }: { locale: string }) {

@@ -1,0 +1,41 @@
+query PageVariants($slug: String) {
+    Page(slug: $slug) {
+        title
+        _id
+        content(personalize: false) {
+            __typename
+            ... on Component {
+                _id
+                _context {
+                    kind
+                    group_id
+                    variant_id
+                }
+            }
+            ... on Static {
+                ...Static
+            }
+            ... on CTA {
+                ...CTA
+            }
+            ... on Contact {
+                ...Contact
+            }
+            ... on Hero {
+                ...Hero
+            }
+            ... on Feature {
+                ...Feature
+            }
+            ... on FAQ {
+                ...FAQ
+            }
+            ... on Cards {
+                ...Cards
+            }
+            ... on Content {
+                ...Content
+            }
+        }
+    }
+}

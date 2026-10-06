@@ -12,6 +12,9 @@ import { ProductsService } from '@/services/products'
 import RatingStars from '@/components/cards/rating-stars'
 import Loading from '@/components/loading'
 
+// Not migrated: renders per request, outside the Cache Components shell.
+export const instant = false
+
 export default async function ProductPage({
     params,
 }: {

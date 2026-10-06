@@ -5,11 +5,8 @@ import { cookies, headers } from 'next/headers'
 import { logger } from '@/lib/logger'
 import { buildPreprGraphqlUrl, getEnvAccessToken } from '@/lib/access-token'
 
-export default async function PreprPreviewWrapper({
-    children,
-}: {
-    children: React.ReactNode
-}) {
+/** The preview toolbar, or nothing. Reads request headers and cookies. */
+export default async function PreprPreviewToolbar() {
     let previewBarProps: PreprToolbarProps | null = null
 
     // Get access token from headers (set by middleware) or fall back to env
@@ -17,7 +14,7 @@ export default async function PreprPreviewWrapper({
     const accessToken = headerStore.get('x-access-token') ?? getEnvAccessToken()
     const graphqlUrl = accessToken ? buildPreprGraphqlUrl(accessToken) : undefined
 
-    const failedJsx = <>{children}</>
+    const failedJsx = null
 
     if (!graphqlUrl) {
         return failedJsx
@@ -48,7 +45,6 @@ export default async function PreprPreviewWrapper({
                     {...previewBarProps}
                     options={{ debug: true, locale: 'en' }}
                 />
-                {children}
             </>
         )
     }
