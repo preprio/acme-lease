@@ -48,8 +48,8 @@ importers:
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@preprio/toolkit':
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(graphql@16.15.0)(next@16.4.6(@babel/core@7.29.13)(@types/node@25.9.9)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        specifier: 1.0.0
+        version: 1.0.0(graphql@16.15.0)(next@16.4.6(@babel/core@7.29.13)(@types/node@25.9.9)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@vercel/stega':
         specifier: ^1.1.0
         version: 1.1.0
@@ -1125,8 +1125,8 @@ packages:
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
 
-  '@preprio/toolkit@1.0.0-rc.6':
-    resolution: {integrity: sha512-WDAGnREkF8QbrN+WCI8Zay2kyBz9rHhQ8/0dMgW20aRVgBr/hK6dmFV/77bCNmvtBpD4q/9YxS5f1YsnfHynLg==}
+  '@preprio/toolkit@1.0.0':
+    resolution: {integrity: sha512-2uOcoplKL2lsYSJu5VzkDcwFQOu2BzDfolANAq8GEwJfVVoINo8bpWQhmas5Pdp2fjmzVjySdCVfMW4+RmnkOw==}
     engines: {node: '>=18.17'}
     peerDependencies:
       graphql: '>=16'
@@ -4649,7 +4649,7 @@ snapshots:
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
 
-  '@preprio/toolkit@1.0.0-rc.6(graphql@16.15.0)(next@16.4.6(@babel/core@7.29.13)(@types/node@25.9.9)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+  '@preprio/toolkit@1.0.0(graphql@16.15.0)(next@16.4.6(@babel/core@7.29.13)(@types/node@25.9.9)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@vercel/stega': 1.1.0
       preact: 10.29.8
