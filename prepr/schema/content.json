@@ -43,6 +43,7 @@
             "allow_caption": false,
             "allow_focal_point": true,
             "api_id": "main_content",
+            "appearance_show_word_counter": true,
             "body": "Main content",
             "description": null,
             "description_appearance": "help_text",

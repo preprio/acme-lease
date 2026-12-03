@@ -100,6 +100,7 @@
         {
             "allow_multiple": true,
             "api_id": "e_commerce_product",
+            "appearance": "grid",
             "body": "E-Commerce Product",
             "description": null,
             "description_appearance": "help_text",
@@ -125,6 +126,11 @@
             "unique": false
         },
         {
+            "allowed_values": [
+                "THREE",
+                "FOUR",
+                "FIVE"
+            ],
             "api_id": "rating",
             "body": "Rating",
             "default_value": "FOUR",
