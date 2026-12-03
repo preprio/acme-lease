@@ -2,6 +2,9 @@ query Page($slug: String) {
     Page(slug: $slug) {
         title
         _id
+        seo {
+            ...SEO
+        }
         content {
             __typename
             ... on Component {

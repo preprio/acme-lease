@@ -67,6 +67,18 @@
             "presets_change_required": false,
             "required": false,
             "type": "Asset"
+        },
+        {
+            "api_id": "no_index",
+            "body": "No index",
+            "default_value": false,
+            "description": "Hide this page from search engines. When enabled, the page gets a noindex robots tag and is left out of the sitemap.",
+            "description_appearance": "help_text",
+            "false": "No",
+            "field_state": "read_write",
+            "required": false,
+            "true": "Yes",
+            "type": "Boolean"
         }
     ],
     "folder": null,

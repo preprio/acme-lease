@@ -1,30 +1,42 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
+import { cache, Suspense } from 'react'
 import Sections from '@/components/sections/sections'
 import { Locale } from '@/types/locale'
 import { PagesService } from '@/services/pages'
 import Loading from '@/components/loading'
+import { seoToMetadata } from '@/lib/seo'
 
 export const revalidate = 0
 export const dynamic = 'force-dynamic'
 
-export default async function Page({
+type PageParams = Promise<{ slug?: string | string[]; locale: Locale }>
+
+// Deduplicates the page fetch between generateMetadata and the page render.
+const getPage = cache((slug: string, locale: Locale) =>
+    PagesService.getPageBySlug({ slug, locale })
+)
+
+function toSlug(slug: string | string[] | undefined) {
+    if (!slug) return '/'
+    return Array.isArray(slug) ? slug.join('/') : slug
+}
+
+export async function generateMetadata({
     params,
 }: {
-    params: Promise<{ slug: string | string[]; locale: Locale }>
-}) {
-    let { slug } = await params
-    const { locale } = await params
+    params: PageParams
+}): Promise<Metadata> {
+    const { slug, locale } = await params
+    const page = await getPage(toSlug(slug), locale)
 
-    if (!slug) {
-        slug = '/'
-    }
+    return page ? seoToMetadata(page.seo, page.title) : {}
+}
 
-    if (slug instanceof Array) {
-        slug = slug.join('/')
-    }
+export default async function Page({ params }: { params: PageParams }) {
+    const { slug, locale } = await params
 
-    const page = await PagesService.getPageBySlug({ slug, locale })
+    const page = await getPage(toSlug(slug), locale)
 
     if (!page) {
         return notFound()

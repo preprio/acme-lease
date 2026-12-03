@@ -3,6 +3,9 @@ query Post($slug: String) {
             _id
             _slug
             title
+            seo {
+                ...SEO
+            }
             excerpt
             _read_time
             categories {
