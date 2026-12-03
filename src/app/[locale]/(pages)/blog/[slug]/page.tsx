@@ -7,6 +7,7 @@ import AuthorBox from '@/components/author-box'
 import ReadTime from '@/components/ui/read-time'
 import Image from 'next/image'
 import ImgPlaceholderSmooth from '@/components/ui/img-placeholder-smooth'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Prose from '@/components/blog/prose'
 import BlogContent from '@/components/blog/blog-content'
@@ -15,17 +16,36 @@ import SimilarPosts from '@/components/similar-posts'
 import { Locale } from '@/types/locale'
 import { PostsService } from '@/services/posts'
 import { getTranslations } from 'next-intl/server'
-import { Suspense } from 'react'
+import { cache, Suspense } from 'react'
 import Loading from '@/components/loading'
+import { seoToMetadata } from '@/lib/seo'
+
+type PostParams = Promise<{ slug: string; locale: Locale }>
+
+// Deduplicates the post fetch between generateMetadata and the page render.
+const getPost = cache((slug: string, locale: Locale) =>
+    PostsService.getPostBySlug({ slug, locale })
+)
+
+export async function generateMetadata({
+    params,
+}: {
+    params: PostParams
+}): Promise<Metadata> {
+    const { slug, locale } = await params
+    const post = await getPost(slug, locale)
+
+    return post ? seoToMetadata(post.seo, post.title) : {}
+}
 
 export default async function BlogDetailPage({
     params,
 }: {
-    params: Promise<{ slug: string; locale: Locale }>
+    params: PostParams
 }) {
     const { slug, locale } = await params
 
-    const post = await PostsService.getPostBySlug({ slug, locale })
+    const post = await getPost(slug, locale)
 
     if (!post) {
         return notFound()

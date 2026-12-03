@@ -1,7 +1,7 @@
 {
     "api_id": "Hero",
     "appearance_image": "https:\/\/demo-patterns.stream.prepr.io\/1epigllm6dqw\/w_1920\/section-header.jpg",
-    "appearance_tag": null,
+    "appearance_tag": "Header",
     "body": "Hero",
     "description": null,
     "fields": [

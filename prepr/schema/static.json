@@ -1,7 +1,7 @@
 {
     "api_id": "Static",
     "appearance_image": "https:\/\/demo-patterns.stream.prepr.io\/5phiflifpsr0\/w_1920\/section-benefits.jpg",
-    "appearance_tag": null,
+    "appearance_tag": "Content",
     "body": "Static",
     "description": null,
     "fields": [

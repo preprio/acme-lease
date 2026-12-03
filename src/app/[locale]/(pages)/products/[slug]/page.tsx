@@ -1,5 +1,6 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
+import { cache, Suspense } from 'react'
 import Container from '@/components/layout/container'
 import { Link } from '@/i18n/routing'
 import { FaChevronLeft } from 'react-icons/fa6'
@@ -11,15 +12,34 @@ import { Locale } from '@/types/locale'
 import { ProductsService } from '@/services/products'
 import RatingStars from '@/components/cards/rating-stars'
 import Loading from '@/components/loading'
+import { seoToMetadata } from '@/lib/seo'
+
+type ProductParams = Promise<{ slug: string; locale: Locale }>
+
+// Deduplicates the product fetch between generateMetadata and the page render.
+const getProduct = cache((slug: string, locale: Locale) =>
+    ProductsService.getProductBySlug({ slug, locale })
+)
+
+export async function generateMetadata({
+    params,
+}: {
+    params: ProductParams
+}): Promise<Metadata> {
+    const { slug, locale } = await params
+    const product = await getProduct(slug, locale)
+
+    return product ? seoToMetadata(product.seo, product.name) : {}
+}
 
 export default async function ProductPage({
     params,
 }: {
-    params: Promise<{ slug: string; locale: Locale }>
+    params: ProductParams
 }) {
     const { slug, locale } = await params
 
-    const product = await ProductsService.getProductBySlug({ slug, locale })
+    const product = await getProduct(slug, locale)
 
     if (!product) {
         return notFound()

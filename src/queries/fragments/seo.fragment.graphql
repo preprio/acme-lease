@@ -5,4 +5,5 @@ fragment SEO on SEO {
     meta_image {
         url
     }
+    no_index
 }

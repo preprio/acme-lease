@@ -31,63 +31,53 @@ async function getPages(): Promise<SitemapEntry[]> {
 
     const pages: SitemapEntry[] = []
 
-    // Add pages to sitemap
-    data?.Pages?.items.map((item) => {
-        item._localizations.map((localization) => {
-            const seo = localization.seo
-            const locale = localization._locale
+    type Localization = {
+        _slug?: string | null
+        _locale: string
+        seo?: SeoFragment | null
+    }
+
+    const addEntries = (
+        localizations: Localization[],
+        toPath: (slug: string) => string
+    ) => {
+        localizations.forEach((localization) => {
+            const { seo, _locale: locale } = localization
+
+            // Editors can hide items from search engines with "No index".
+            if (seo?.no_index) return
 
             pages.push({
-                url:
-                    SITE_URL +
-                    locale +
-                    (localization._slug?.startsWith('/') ? '' : '/') +
-                    localization._slug,
+                url: SITE_URL + locale + toPath(localization._slug ?? ''),
                 changeFrequency: 'monthly',
                 priority: 0.7,
                 lastModified: new Date().toISOString(),
                 ...seo,
             })
         })
-    })
+    }
 
-    // Add posts to sitemap
-    data?.Posts?.items.map((item) => {
-        item._localizations.map((localization) => {
-            const seo = localization.seo
-            const locale = localization._locale
+    data?.Pages?.items.forEach((item) =>
+        addEntries(item._localizations, (slug) =>
+            slug.startsWith('/') ? slug : '/' + slug
+        )
+    )
 
-            pages.push({
-                url: SITE_URL + locale + '/' + 'blog/' + localization._slug,
-                changeFrequency: 'monthly',
-                priority: 0.7,
-                lastModified: new Date().toISOString(),
-                ...seo,
-            })
-        })
-    })
+    // Slugs may already carry their section prefix (e.g. "blog/my-post")
+    // so the Prepr content tree can nest them under their overview page.
+    data?.Posts?.items.forEach((item) =>
+        addEntries(
+            item._localizations,
+            (slug) => '/blog/' + slug.replace(/^blog\//, '')
+        )
+    )
 
-    // Add products to sitemap
-    data?.Products?.items.map((item) => {
-        item._localizations.map((localization) => {
-            const seo = localization.seo
-            const locale = localization._locale
-
-            let prefix = 'products'
-            if (localization._locale !== 'nl-NL') {
-                prefix = 'producten'
-            }
-
-            pages.push({
-                url:
-                    SITE_URL + locale + '/' + prefix + '/' + localization._slug,
-                changeFrequency: 'monthly',
-                priority: 0.7,
-                lastModified: new Date().toISOString(),
-                ...seo,
-            })
-        })
-    })
+    data?.Products?.items.forEach((item) =>
+        addEntries(
+            item._localizations,
+            (slug) => '/products/' + slug.replace(/^products\//, '')
+        )
+    )
 
     return pages
 }
