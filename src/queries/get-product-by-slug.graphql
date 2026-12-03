@@ -3,6 +3,9 @@ query Product($slug: String) {
         _id
         _slug
         name
+        seo {
+            ...SEO
+        }
         excerpt
         _read_time
         categories {

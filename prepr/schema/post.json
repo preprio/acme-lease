@@ -205,7 +205,7 @@
     "schema_version": "2025-04-09",
     "seo_score": true,
     "single_instance": false,
-    "slug": "{title}",
+    "slug": "blog/{title}",
     "slug_postfix": true,
     "type": "model",
     "versioning": false,

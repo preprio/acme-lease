@@ -1,7 +1,7 @@
 {
     "api_id": "Content",
     "appearance_image": "https:\/\/demo-patterns.stream.prepr.io\/2nza1shd8543\/w_1920\/section-dynamic-content-in-a-component.png",
-    "appearance_tag": null,
+    "appearance_tag": "Content",
     "body": "Content",
     "description": "A simple component to add dynamic content.",
     "fields": [

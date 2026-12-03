@@ -1,7 +1,7 @@
 {
     "api_id": "Feature",
     "appearance_image": "https:\/\/demo-patterns.stream.prepr.io\/20f02hg556ek\/w_1920\/section-image-text.jpg",
-    "appearance_tag": null,
+    "appearance_tag": "Content",
     "body": "Feature",
     "description": null,
     "fields": [

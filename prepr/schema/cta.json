@@ -1,7 +1,7 @@
 {
     "api_id": "CTA",
     "appearance_image": "https:\/\/demo-patterns.stream.prepr.io\/7dxru772lt0d\/w_1920\/cta-button.jpg",
-    "appearance_tag": null,
+    "appearance_tag": "Conversion",
     "body": "CTA",
     "description": null,
     "fields": [
