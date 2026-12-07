@@ -89,14 +89,12 @@ export default async function ProductPage({
                             </div>
                             <h2 className='text-secondary-700 text-mb-3xl font-medium lg:text-4xl'>
                                 € {product.price}
-                                {product.price_suffix !== 'NONE' && (
-                                    <span className='text-mb-base lowercase lg:text-base'>
-                                        {' / '}
-                                        {t(
-                                            `price_suffix.${product.price_suffix || 'MONTH'}`
-                                        )}
-                                    </span>
-                                )}
+                                <span className='text-mb-base lowercase lg:text-base'>
+                                    {' / '}
+                                    {t(
+                                        `price_suffix.${product.price_suffix && product.price_suffix !== 'NONE' ? product.price_suffix : 'MONTH'}`
+                                    )}
+                                </span>
                             </h2>
                             <Link href={`/contact`}>
                                 <Button buttonStyle='primary'>
