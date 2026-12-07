@@ -7,9 +7,11 @@ import { ProductCardFragment } from '@/gql/graphql'
 export default function ProductCard(props: { product: ProductCardFragment }) {
     const product = props.product
     const tProduct = useTranslations('Products')
-    // Lease prices are monthly unless the editor explicitly opts out with NONE
-    const priceSuffix = product.price_suffix || 'MONTH'
-    const hasPriceSuffix = priceSuffix !== 'NONE'
+    // Lease prices are always shown per period; fall back to month when unset or NONE
+    const priceSuffix =
+        product.price_suffix && product.price_suffix !== 'NONE'
+            ? product.price_suffix
+            : 'MONTH'
 
     return (
         <Link
@@ -48,14 +50,10 @@ export default function ProductCard(props: { product: ProductCardFragment }) {
             <div className='flex flex-wrap items-center justify-between gap-4'>
                 <p className='text-secondary-700 text-mb-lg font-medium lg:text-lg'>
                     &#8364;{product.price}
-                    {hasPriceSuffix && (
-                        <>
-                            /
-                            <span className='text-xs lowercase'>
-                                {tProduct(`price_suffix.${priceSuffix}`)}
-                            </span>
-                        </>
-                    )}
+                    /
+                    <span className='text-xs lowercase'>
+                        {tProduct(`price_suffix.${priceSuffix}`)}
+                    </span>
                 </p>
                 <Button buttonStyle='primary'>{tProduct('card.cta')}</Button>
             </div>
