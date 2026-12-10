@@ -15,6 +15,12 @@
             "type": "HelpText"
         },
         {
+            "appearance": "open",
+            "body": "Search results",
+            "description": null,
+            "type": "Divider"
+        },
+        {
             "a_b_testing": false,
             "api_id": "meta_title",
             "appearance": "single_line",
@@ -67,6 +73,12 @@
             "presets_change_required": false,
             "required": false,
             "type": "Asset"
+        },
+        {
+            "appearance": "open",
+            "body": "Indexing",
+            "description": null,
+            "type": "Divider"
         },
         {
             "api_id": "no_index",
