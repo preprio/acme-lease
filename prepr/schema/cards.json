@@ -6,6 +6,12 @@
     "description": null,
     "fields": [
         {
+            "appearance": "open",
+            "body": "Content",
+            "description": null,
+            "type": "Divider"
+        },
+        {
             "a_b_testing": false,
             "api_id": "heading",
             "appearance": "single_line",
@@ -35,6 +41,12 @@
             },
             "required": false,
             "type": "Text"
+        },
+        {
+            "appearance": "open",
+            "body": "Cards",
+            "description": null,
+            "type": "Divider"
         },
         {
             "a_b_testing": false,
@@ -82,6 +94,12 @@
             "field_state": "read_write",
             "required": false,
             "type": "Enum"
+        },
+        {
+            "appearance": "open",
+            "body": "Call to action",
+            "description": null,
+            "type": "Divider"
         },
         {
             "api_id": "button",

@@ -6,6 +6,12 @@
     "description": null,
     "fields": [
         {
+            "appearance": "open",
+            "body": "Content",
+            "description": null,
+            "type": "Divider"
+        },
+        {
             "a_b_testing": false,
             "api_id": "heading",
             "appearance": "single_line",
@@ -37,6 +43,12 @@
             "type": "Text"
         },
         {
+            "appearance": "open",
+            "body": "Media",
+            "description": null,
+            "type": "Divider"
+        },
+        {
             "accept": [
                 "photo"
             ],
@@ -61,6 +73,12 @@
             "presets_change_required": false,
             "required": false,
             "type": "Asset"
+        },
+        {
+            "appearance": "open",
+            "body": "Buttons",
+            "description": null,
+            "type": "Divider"
         },
         {
             "a_b_testing": false,

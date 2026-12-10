@@ -6,6 +6,12 @@
     "description": null,
     "fields": [
         {
+            "appearance": "open",
+            "body": "Content",
+            "description": null,
+            "type": "Divider"
+        },
+        {
             "a_b_testing": false,
             "api_id": "heading",
             "appearance": "single_line",
@@ -52,6 +58,12 @@
             "type": "Text"
         },
         {
+            "appearance": "open",
+            "body": "Contact details",
+            "description": null,
+            "type": "Divider"
+        },
+        {
             "a_b_testing": false,
             "api_id": "phone_number",
             "appearance": "single_line",
@@ -81,6 +93,12 @@
             "regex": "(([^<>()[\\]\\.,;:\\s@\"]+(\\.[^<>()[\\]\\.,;:\\s@\"]+)*)|.(\".+\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))",
             "required": false,
             "type": "Text"
+        },
+        {
+            "appearance": "closed",
+            "body": "HubSpot form",
+            "description": "Connects the contact form to HubSpot. Only change these when you use a different HubSpot form.",
+            "type": "Divider"
         },
         {
             "appearance": "2",
