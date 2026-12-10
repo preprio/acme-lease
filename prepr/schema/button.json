@@ -22,6 +22,12 @@
             "type": "Text"
         },
         {
+            "appearance": "open",
+            "body": "Link",
+            "description": null,
+            "type": "Divider"
+        },
+        {
             "api_id": "use_external_link",
             "body": "Use external link?",
             "default_value": false,
@@ -101,6 +107,12 @@
             },
             "required": true,
             "type": "Text"
+        },
+        {
+            "appearance": "open",
+            "body": "Style",
+            "description": null,
+            "type": "Divider"
         },
         {
             "api_id": "button_type",
