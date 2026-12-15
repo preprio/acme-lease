@@ -1,14 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { seedMetrics, visitorsForNow } from '@/lib/metrics-seeder'
+import { getEnvAccessToken } from '@/lib/access-token'
 
 /**
  * Hourly Vercel cron (see vercel.json) that sends synthetic demo traffic to
  * the Acme Lease Prepr environments, so metrics, goals and impact have data
  * to show (PR-9689).
  *
- * Off unless SEED_METRICS_TOKENS is set. Env:
+ * Off unless CRON_SECRET is set. Env:
  *   CRON_SECRET                     required; Vercel sends it as a Bearer token
- *   SEED_METRICS_TOKENS             comma-separated tokens, one per environment
+ *   SEED_METRICS_TOKENS             comma-separated tokens, one per environment;
+ *                                   defaults to this project's own Prepr token
+ *                                   (PREPR_GRAPHQL_TOKEN or PREPR_GRAPHQL_URL)
  *   SEED_METRICS_DAILY_VISITORS     visitors per environment per day (150)
  *   SEED_METRICS_VISITOR_POOL       distinct visitor ids (3000)
  *   SEED_METRICS_CONVERSION         conversion event label (LeaseRequest; "none")
@@ -27,12 +30,14 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const tokens = (process.env.SEED_METRICS_TOKENS ?? '')
+    const configured = (process.env.SEED_METRICS_TOKENS ?? '')
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean)
+    const ownToken = getEnvAccessToken()
+    const tokens = configured.length > 0 ? configured : ownToken ? [ownToken] : []
     if (tokens.length === 0) {
-        return NextResponse.json({ skipped: 'SEED_METRICS_TOKENS is not set' })
+        return NextResponse.json({ skipped: 'No Prepr token configured' })
     }
 
     const params = request.nextUrl.searchParams
