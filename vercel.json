@@ -1,4 +1,10 @@
 {
+    "crons": [
+        {
+            "path": "/api/cron/seed-metrics",
+            "schedule": "0 * * * *"
+        }
+    ],
     "rewrites": [
         {
             "source": "/nl-NL/producten",
