@@ -9,6 +9,7 @@ import { onError } from '@apollo/client/link/error'
 import { CombinedGraphQLErrors } from '@apollo/client/errors'
 import { buildPreprGraphqlUrl, getEnvAccessToken } from '@/lib/access-token'
 import { logger } from '@/lib/logger'
+import { optionalFieldsFetch } from '@/lib/optional-fields'
 import { env } from '@/config/env'
 
 /**
@@ -44,6 +45,8 @@ export async function getApolloClient(): Promise<ApolloClient> {
 
     const httpLink = new HttpLink({
         uri: buildPreprGraphqlUrl(accessToken),
+        // Environments whose schema lacks a newer field still render.
+        fetch: optionalFieldsFetch,
     })
 
     return new ApolloClient({
