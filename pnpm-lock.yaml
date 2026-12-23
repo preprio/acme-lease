@@ -76,8 +76,8 @@ importers:
         specifier: ^5.0.10
         version: 5.0.10(graphql@16.15.0)
       '@graphql-codegen/typescript-operations':
-        specifier: ^5.1.0
-        version: 5.1.0(graphql@16.15.0)
+        specifier: ^7.0.5
+        version: 7.0.5(graphql@16.15.0)
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
